@@ -1,0 +1,8 @@
+{
+  "name": "Static Bloom",
+  "mark": "BLOOM",
+  "tagline": "Tiny garden builds in ten minutes",
+  "colors": { "bg": "#ffd60a", "ink": "#141414", "accent": "#d92b1a", "muted": "#5c4b00" },
+  "fonts": { "display": "archivo-black", "tagline": "geist-mono" },
+  "glyph": { "style": "echo", "index": 2, "labels": ["day 3", "day 2", "day 1"] }
+}

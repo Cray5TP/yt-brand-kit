@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:520px;padding:34px 40px}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.top h2{font:700 24px Inter;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.k{padding:14px 14px 12px;position:relative}
+.band{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:2560/423;background-size:100% auto;background-position:center}
+.safe{position:absolute;top:0;bottom:0;left:19.8%;width:60.4%;border:2px dashed #ff3b6b;border-top:0;border-bottom:0}
+.row{display:flex;align-items:center;gap:14px;margin-top:12px}
+.av{width:64px;height:64px;border-radius:50%;flex:none;background-size:cover}
+.row h3{font:700 19px Inter;letter-spacing:-.01em}
+.row .m{font:400 12.5px 'JetBrains Mono';color:var(--text-secondary);margin-top:4px}
+.row .t{margin-left:auto;text-align:right;font:500 12.5px 'JetBrains Mono';color:var(--text-secondary)}
+.row .t b{display:block;font:700 22px 'JetBrains Mono';color:var(--haiku)}
+.big{aspect-ratio:2560/423}
+</style></head><body><div class="frame">
+<div class="top"><h2>Four fictional brands, one template</h2><span class="eyebrow">dashed = mobile safe area 1546x423</span></div>
+<div class="grid" id="g"></div></div>
+<script>
+document.getElementById('g').innerHTML=D.stems.map(s=>`<div class="card k">
+<div class="band" style="background-image:url(../../examples/${s}/banner.png)"><div class="safe"></div></div>
+<div class="row"><div class="av" style="background-image:url(../../examples/${s}/profile.png)"></div>
+<div><h3>${D.names[s]}</h3><div class="m">glyph: ${D.styles[s]} · ${D.cfgs[s].split('\n').length} config lines</div></div>
+<div class="t"><b>${D.kits[s].inside_mobile_pct}%</b>of the mark<br>inside mobile area</div></div></div>`).join('');
+</script></body></html>

@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:720px;padding:44px 56px}
+h2{font:700 28px Inter;letter-spacing:-.015em}
+.sub{font:400 15px Inter;color:var(--text-secondary);margin:8px 0 26px}
+.grp{margin-bottom:26px}
+.grp .n{font:600 16px 'JetBrains Mono';margin-bottom:10px}
+.r{display:grid;grid-template-columns:230px 1fr 90px;align-items:center;gap:14px;margin-bottom:8px}
+.r .l{font:400 14px 'JetBrains Mono';color:var(--text-secondary)}
+.r .bar{height:18px;border-radius:4px}
+.r .v{font:600 15px 'JetBrains Mono';text-align:right}
+</style></head><body><div class="frame">
+<h2>Time to render one kit</h2>
+<div class="sub" id="sub"></div><div id="c"></div></div>
+<script>
+const B=D.bench, mx=Math.max(...D.stems.map(s=>B.kits[s].with_sting_s));
+document.getElementById('sub').textContent='Seconds per kit, '+B.runs+' warm runs (median) per brand. The sting is 90 frames of 1920x1080 plus ffmpeg, one run.';
+document.getElementById('c').innerHTML=D.stems.map(s=>{const k=B.kits[s];const rows=[['kit, Chromium running',k.warm_median_s,'--haiku'],['kit, cold CLI start',k.cli_median_s,'--opus'],['kit + intro sting',k.with_sting_s,'--sonnet']];
+return `<div class="grp"><div class="n">${D.names[s]} <span style="color:var(--text-tertiary)">· ${k.assets} files</span></div>${rows.map(r=>`<div class="r"><div class="l">${r[0]}</div><div><div class="bar" style="background:var(${r[2]});width:${r[1]/mx*100}%"></div></div><div class="v">${r[1].toFixed(1)} s</div></div>`).join('')}</div>`}).join('');
+</script></body></html>

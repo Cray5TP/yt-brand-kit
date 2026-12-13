@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:540px;padding:44px 56px}
+h2{font:700 28px Inter;letter-spacing:-.015em}
+.sub{font:400 15px Inter;color:var(--text-secondary);margin:8px 0 28px;max-width:900px}
+.grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{padding:22px 18px 20px;text-align:center}
+.card h3{font:600 14px 'JetBrains Mono';margin-bottom:18px}
+.row{display:flex;align-items:flex-end;justify-content:center;gap:18px;padding:18px 0;border-radius:10px}
+.row.l{background:#fff}.row.d{background:#0f0f0f;margin-top:12px}
+.row img{border-radius:50%;display:block}
+.cap{font:400 12px 'JetBrains Mono';color:var(--text-tertiary);margin-top:14px}
+</style></head><body><div class="frame">
+<h2>The avatar at the sizes YouTube really shows</h2>
+<div class="sub">98, 48 and 32 px circles on a light and a dark page, taken from each example's profile.png.</div>
+<div class="grid" id="g"></div></div>
+<script>
+const row=(s,c)=>`<div class="row ${c}">${[98,48,32].map(z=>`<img src="../../examples/${s}/profile.png" width="${z}" height="${z}">`).join('')}</div>`;
+document.getElementById('g').innerHTML=D.stems.map(s=>`<div class="card"><h3>${D.names[s]}</h3>${row(s,'l')}${row(s,'d')}<div class="cap">98 · 48 · 32 px</div></div>`).join('');
+</script></body></html>

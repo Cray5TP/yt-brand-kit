@@ -1,0 +1,44 @@
+{
+  "configs": 200,
+  "seed": 7,
+  "seconds": 197.0,
+  "styles": {
+    "echo": 71,
+    "lens": 70,
+    "slit": 59
+  },
+  "auto_fit": {
+    "mobile": {
+      "configs_fully_inside_pct": 100.0,
+      "mean_foreground_inside_pct": 100.0,
+      "worst_pct": 100.0
+    },
+    "tablet": {
+      "configs_fully_inside_pct": 100.0,
+      "mean_foreground_inside_pct": 100.0,
+      "worst_pct": 100.0
+    },
+    "desktop": {
+      "configs_fully_inside_pct": 100.0,
+      "mean_foreground_inside_pct": 100.0,
+      "worst_pct": 100.0
+    }
+  },
+  "fixed_cap_150px": {
+    "mobile": {
+      "configs_fully_inside_pct": 96.0,
+      "mean_foreground_inside_pct": 99.78,
+      "worst_pct": 90.29
+    },
+    "tablet": {
+      "configs_fully_inside_pct": 100.0,
+      "mean_foreground_inside_pct": 100.0,
+      "worst_pct": 100.0
+    },
+    "desktop": {
+      "configs_fully_inside_pct": 100.0,
+      "mean_foreground_inside_pct": 100.0,
+      "worst_pct": 100.0
+    }
+  }
+}

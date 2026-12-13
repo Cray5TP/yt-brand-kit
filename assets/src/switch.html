@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:960px;height:540px;padding:26px 30px}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.top h2{font:700 20px Inter;letter-spacing:-.01em}
+.cols{display:grid;grid-template-columns:400px 1fr;gap:20px}
+.code{height:420px;padding:16px 18px;overflow:hidden}
+.code .f{font:500 12px 'JetBrains Mono';color:var(--text-tertiary);margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+pre{font:400 12px/1.5 "JetBrains Mono";color:#cfcfcf;white-space:pre-wrap;word-break:break-all}
+.cur{display:inline-block;width:7px;height:14px;background:#cfcfcf;vertical-align:-2px}
+.out{position:relative;height:420px}
+.ban{width:86%;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);background:#161616 center/cover;position:relative;overflow:hidden}
+.ban .safe{position:absolute;left:19.8%;width:60.4%;top:35.3%;height:29.4%;border:2px dashed #ff3b6b}
+.row{display:flex;align-items:center;gap:16px;margin-top:14px}
+.row img{border-radius:50%;display:block}
+.files{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12px;padding:6px 10px}
+.name{font:700 18px Inter;letter-spacing:-.01em}
+.sec{font:500 13px 'JetBrains Mono';color:var(--haiku);margin-top:4px}
+</style></head><body><div class="frame">
+<div class="top"><h2>Edit the config, get a new kit</h2><span class="eyebrow">python render.py brand.json</span></div>
+<div class="cols"><div class="card code"><div class="f" id="fn"></div><pre id="t"></pre></div>
+<div class="out"><div class="ban" id="ban"><div class="safe" id="sf"></div></div>
+<div class="row"><img id="a1" width="98" height="98"><img id="a2" width="48" height="48"><img id="a3" width="32" height="32">
+<div><div class="name" id="nm"></div><div class="sec" id="sc"></div></div></div>
+<div class="files" id="fl"></div></div></div></div>
+<script>
+const PER=4.0, TYPE=2.2;
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const FILES=['banner.png','banner_guide.png','profile.png','profile_sizes.png','preview.png','safe_area.json'];
+function render(t){
+  const i=Math.floor(t/PER)%D.stems.length, s=D.stems[i], lt=t-Math.floor(t/PER)*PER;
+  const src=D.cfgs[s].replace(/\n$/,''), n=Math.min(src.length,Math.floor(lt/TYPE*src.length));
+  document.getElementById('fn').textContent=s+(src.trim().startsWith('{')?'.json':'.toml');
+  document.getElementById('t').innerHTML=esc(src.slice(0,n))+(n<src.length?'<span class="cur"></span>':'');
+  const p=ease((lt-TYPE)/.5);
+  const ban=document.getElementById('ban'); ban.style.backgroundImage=`url(../../examples/${s}/banner.png)`; ban.style.opacity=p;
+  for(const [id,z] of [['a1',98],['a2',48],['a3',32]]){const e=document.getElementById(id);e.src=`../../examples/${s}/profile.png`;e.style.opacity=p}
+  document.getElementById('nm').style.opacity=p; document.getElementById('nm').textContent=D.names[s];
+  document.getElementById('sc').style.opacity=p; document.getElementById('sc').textContent=D.kits[s].inside_mobile_pct+'% inside mobile area';
+  document.getElementById('fl').innerHTML=FILES.map((f,k)=>`<span class="chip" style="opacity:${ease((lt-TYPE-.2-k*.08)/.3)}">${f}</span>`).join('');
+}
+render(0);
+</script></body></html>

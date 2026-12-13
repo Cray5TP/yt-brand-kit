@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:520px;padding:44px 56px}
+h2{font:700 28px Inter;letter-spacing:-.015em}
+.sub{font:400 15px Inter;color:var(--text-secondary);margin:8px 0 30px;max-width:900px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.card{padding:26px 28px}
+.card h3{font:600 15px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:6px}
+.big{font:700 84px/1 'JetBrains Mono';letter-spacing:-.04em;margin:10px 0 4px}
+.lbl{font:400 15px/1.5 Inter;color:var(--text-secondary);min-height:46px}
+.bar{height:22px;border-radius:5px;margin-top:22px;background:#222;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.legend{margin-top:26px;font:400 14px/1.6 Inter;color:var(--text-secondary)}
+</style></head><body><div class="frame">
+<h2>Does the mark stay inside the mobile crop?</h2>
+<div class="sub" id="sub"></div>
+<div class="cols" id="c"></div>
+<div class="legend" id="lg"></div></div>
+<script>
+const S=D.safe, A=S.auto_fit.mobile, F=S.fixed_cap_150px.mobile;
+document.getElementById('sub').textContent=S.configs+' random valid configs (2-10 letter marks, 0-48 character taglines, 3 glyph styles, 4 fonts), banner foreground rendered white on black, pixels counted inside the 1546x423 mobile crop.';
+const card=(t,v,w,col,l)=>`<div class="card"><h3>${t}</h3><div class="big" style="color:var(${col})">${v}%</div><div class="lbl">${l}</div><div class="bar"><i style="width:${v}%;background:var(${col})"></i></div></div>`;
+document.getElementById('c').innerHTML=
+ card('AUTO-FIT (this template)',A.configs_fully_inside_pct,0,'--haiku','of configs have 100% of the mark inside. Worst case: '+A.worst_pct+'% of pixels.')+
+ card('FIXED SIZE (cap height 150 px)',F.configs_fully_inside_pct,0,'--sonnet','of configs fit; the rest spill outside. Worst case: '+F.worst_pct+'% of pixels inside.');
+document.getElementById('lg').textContent='Tablet (1855x423) and desktop (2560x423) crops contain the mobile crop, so they are 100% in both cases.';
+</script></body></html>

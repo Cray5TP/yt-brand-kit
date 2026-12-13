@@ -1,0 +1,118 @@
+{
+  "runs": 5,
+  "python": "3.12.8",
+  "os": "Windows-11-10.0.26300-SP0",
+  "kits": {
+    "northwind-lab": {
+      "assets": 5,
+      "assets_with_sting": 6,
+      "warm_s": [
+        3.28,
+        2.92,
+        2.86,
+        2.86,
+        3.21
+      ],
+      "warm_median_s": 2.92,
+      "with_sting_s": 36.53,
+      "cli_s": [
+        6.23,
+        6.2,
+        7.32
+      ],
+      "cli_median_s": 6.23,
+      "bytes": {
+        "banner.png": 1315043,
+        "banner_guide.png": 1325007,
+        "preview.png": 392280,
+        "profile.png": 350002,
+        "profile_sizes.png": 30821,
+        "sting.mp4": 399017
+      }
+    },
+    "paper-owl": {
+      "assets": 5,
+      "assets_with_sting": 6,
+      "warm_s": [
+        2.93,
+        2.77,
+        2.66,
+        2.85,
+        2.88
+      ],
+      "warm_median_s": 2.85,
+      "with_sting_s": 29.36,
+      "cli_s": [
+        5.7,
+        5.25,
+        6.42
+      ],
+      "cli_median_s": 5.7,
+      "bytes": {
+        "banner.png": 911610,
+        "banner_guide.png": 937153,
+        "preview.png": 303043,
+        "profile.png": 222524,
+        "profile_sizes.png": 29388,
+        "sting.mp4": 211040
+      }
+    },
+    "static-bloom": {
+      "assets": 5,
+      "assets_with_sting": 6,
+      "warm_s": [
+        3.42,
+        3.07,
+        2.63,
+        2.72,
+        2.6
+      ],
+      "warm_median_s": 2.72,
+      "with_sting_s": 38.97,
+      "cli_s": [
+        4.18,
+        4.42,
+        4.2
+      ],
+      "cli_median_s": 4.2,
+      "bytes": {
+        "banner.png": 1637571,
+        "banner_guide.png": 1655500,
+        "preview.png": 415928,
+        "profile.png": 414956,
+        "profile_sizes.png": 31446,
+        "sting.mp4": 522343
+      }
+    },
+    "quiet-orbit": {
+      "assets": 5,
+      "assets_with_sting": 6,
+      "warm_s": [
+        1.85,
+        1.72,
+        1.66,
+        1.75,
+        1.74
+      ],
+      "warm_median_s": 1.74,
+      "with_sting_s": 20.04,
+      "cli_s": [
+        3.3,
+        3.41,
+        3.65
+      ],
+      "cli_median_s": 3.41,
+      "bytes": {
+        "banner.png": 603241,
+        "banner_guide.png": 623965,
+        "preview.png": 247270,
+        "profile.png": 164631,
+        "profile_sizes.png": 25535,
+        "sting.mp4": 209949
+      }
+    }
+  },
+  "warm_median_all_s": 2.81,
+  "cli_median_all_s": 4.83,
+  "with_sting_median_s": 32.95
+}

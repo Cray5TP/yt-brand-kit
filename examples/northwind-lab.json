@@ -1,0 +1,8 @@
+{
+  "name": "Northwind Lab",
+  "mark": "NORTH",
+  "tagline": "Weather data experiments, weekly",
+  "colors": { "bg": "#0d1b2a", "ink": "#e8f1f8", "accent": "#4cc9f0", "muted": "#8a9db3" },
+  "fonts": { "display": "archivo-black", "tagline": "geist-mono" },
+  "glyph": { "style": "echo", "index": 1, "labels": ["1 week", "1 month", "1 year"] }
+}

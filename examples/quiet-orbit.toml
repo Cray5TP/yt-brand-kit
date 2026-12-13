@@ -1,0 +1,18 @@
+# Quiet Orbit: a glowing slit of light replaces the letter I
+name = "Quiet Orbit"
+mark = "ORBIT"
+tagline = "Astronomy for night shifts"
+
+[colors]
+bg = "#0a0a0f"
+ink = "#ece6da"
+accent = "#ffcc66"
+muted = "#8f8a80"
+
+[fonts]
+display = "instrument-serif"
+tagline = "geist-mono"
+
+[glyph]
+style = "slit"
+index = 3
