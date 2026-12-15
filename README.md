@@ -28,6 +28,12 @@
 
 <p align="center"><img src="assets/switch.gif" alt="Editing the config text changes the banner, avatar and file list" width="88%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: the same 10-letter brand with the mark size fixed at 150 px cap height, as set by eye, so the last letter spills out of the mobile-visible box (91.1% inside). Right: the template auto-fit, 100% inside. Both show the device-crop guide. Made with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 YouTube crops one 2560x1440 banner differently on TV, desktop, tablet and phone. Only a centered 1546x423 box is visible everywhere, and text placed by eye often spills out of it. The avatar is shown as a 98, 48 or 32 px circle, where thin letters vanish. This tool builds the layout from numbers instead of eyeballing: it fits the whole composition into the mobile box, then measures the result from pixels.
