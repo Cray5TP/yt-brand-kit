@@ -26,6 +26,10 @@
 > [!TIP]
 > **Just want to try it?** `python render.py examples/paper-owl.json` writes a complete kit to `out/paper-owl/`. Copy the file, change the name, colors and mark, render again.
 
+## 🌱 New here?
+
+A YouTube channel needs a banner (the wide picture at the top), a round profile picture and often a short intro clip. The tricky part is that YouTube crops the banner differently on a TV, a computer and a phone, so a name placed "by eye" often gets cut off on someone's screen. This tool takes a short settings file (name, colours, tagline) and draws all of these pictures for you, with the text placed by measurement so it stays visible everywhere. It is for small creators who do not want to design from scratch. The headline "2.8 seconds" is how long it takes to make the whole set. "200 / 200" means that in a test with 200 random settings files, the name never went outside the area that phones show.
+
 <p align="center"><img src="assets/switch.gif" alt="Editing the config text changes the banner, avatar and file list" width="88%"></p>
 
 ## Before → After
@@ -91,6 +95,14 @@ Measured on a Ryzen 9 7950X3D desktop, Windows 11, Python 3.12.8, Playwright 1.6
 - **5 images and a report per kit.** Banner, guide, avatar, size sheet and preview, plus `safe_area.json`; the sting makes it 7 files.
 - **The mark stays inside the mobile crop.** On 200 random valid configs (seeded), 100% of foreground pixels were inside the 1546x423 box every time. With a fixed 150 px cap height instead of auto-fit, 8 of 200 configs (4%) spilled out, the worst one losing 9.7% of its pixels.
 
+**How to read these numbers**
+
+- **Seconds per kit.** How long making all the images takes. 2.8 s is quick; the 3-second intro clip is the slow part (about 33 s), because making video takes longer than making pictures.
+- **Inside the mobile crop (200 / 200, 100 %).** The share of the name that stays inside the always-visible area. 100 % is what you want; 91 % means the last letter is partly cut off on some screens.
+- **Fixed size gave 192 / 200 (96 %).** This is the "by eye" comparison: if you pick a size yourself, about 1 design in 25 spills out. The tool's auto-fit avoids that.
+- **Contrast ratio (4.5:1 and 3:1).** How different the text colour is from its background. Higher means easier to read; these are common minimums for readable text.
+- **"100 %" is about layout, not taste.** It says nothing about whether the banner looks good.
+
 <table><tr>
 <td width="50%"><img src="assets/fig1.png" alt="Fig. 1 render time"><br><sub><b>Fig. 1</b> Seconds per kit. Median 2.8 s warm; the sting dominates when you ask for it.</sub></td>
 <td width="50%"><img src="assets/fig2.png" alt="Fig. 2 safe area"><br><sub><b>Fig. 2</b> Auto-fit keeps 200 of 200 configs inside the mobile crop; a fixed size keeps 192.</sub></td>
@@ -117,6 +129,33 @@ Customize by editing the config. To add a font, drop an OFL file in `fonts/`, ad
 - **Timings are one machine**, a 16-core desktop. Chromium start-up dominates a single cold run; the sting needs ffmpeg and was timed once per brand.
 - **Needs Chromium** (Playwright). The four bundled fonts cover Latin text only; other scripts need your own OFL font.
 - Example brands are fictional.
+
+## 📖 Words used here
+
+- **Brand kit.** A matching set of pictures for one channel: banner, profile picture and so on.
+- **Banner.** The wide picture at the top of a YouTube channel page.
+- **Avatar / profile picture.** The small round picture that represents the channel.
+- **Safe area.** The part of the banner that is visible on every kind of screen. Anything outside it may be cut off.
+- **Crop.** The part of a picture that a device actually shows.
+- **Mobile / tablet / desktop / TV crop.** The visible part of the banner on each type of screen. The phone shows the smallest part.
+- **Config (JSON / TOML).** A small text settings file, where you write the name, colours and fonts.
+- **Mark / wordmark / glyph.** The short logo text, the logo made from letters, and one special letter drawn in a stylised way.
+- **Echo / lens / slit.** Three glyph styles: repeated shrinking outlines, a magnifier ring, or a glowing bar of light.
+- **Tagline.** A short slogan under the name.
+- **Contrast.** The difference in brightness between text and its background.
+- **px (pixel) / 2560x1440.** A pixel is one dot of a picture. 2560x1440 means 2560 dots wide and 1440 tall.
+- **Cap height.** The height of capital letters.
+- **Sting.** A very short intro animation.
+- **mp4 / ffmpeg.** A common video file type, and the free program that makes and converts such files.
+- **HTML / SVG.** The web page language and a way of drawing shapes with code. The pictures are drawn on a web page and photographed.
+- **Chromium / Playwright / headless.** Chromium is the open browser behind Chrome, Playwright is a tool that controls it by code, and headless means it runs without showing a window.
+- **Screenshot.** A picture of what a page looks like.
+- **Font / OFL.** A typeface, and the SIL Open Font License, which lets you use a font for free.
+- **Median / warm / cold run.** The middle of several timings, a run after the program has already started once, and the very first slower run.
+- **Bounding box.** The smallest rectangle that holds a shape.
+- **CLI / `pip install`.** A program you run by typing commands, and the standard way to install Python packages.
+- **MIT license.** You may use and change the code for free.
+- **Tests (pytest).** Small programs that check the code still works.
 
 ## ⭐ If this helped
 
