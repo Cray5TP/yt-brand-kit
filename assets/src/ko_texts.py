@@ -1,0 +1,56 @@
+"""Korean strings for the --ko render. Keys = page names; each pair must match the English source exactly."""
+PAIRS = {
+ "hero": [
+  ("One config.<br>A full <em>YouTube</em><br>brand kit.", "설정 파일 하나로<br><em>유튜브</em> 브랜드 키트<br>한 벌을 만들어요."),
+  ("A JSON or TOML file in, five images (banner, safe-area guide, avatar, size sheet, preview), a safe-area report and an optional intro sting. One HTML template, one Python file.",
+   "JSON이나 TOML 파일을 넣으면 이미지 다섯 장(배너, 안전 영역 가이드, 아바타, 크기 시트, 미리보기)과 안전 영역 리포트, 선택 사항인 인트로 스팅이 나와요. HTML 템플릿 하나, 파이썬 파일 하나로 돼요."),
+  ("</span>banner <small>2560x1440</small>", "</span>배너 <small>2560x1440</small>"),
+  ("</span>avatar <small>800x800</small>", "</span>아바타 <small>800x800</small>"),
+  ("</span>guide <small>3 crops</small>", "</span>가이드 <small>자르기 3종</small>"),
+  ("</span>sting <small>mp4</small>", "</span>스팅 <small>mp4</small>"),
+  ("MEASURED", "실측"),
+  ("b.runs+' runs x '+D.stems.length+' example brands'", "b.runs+'회 x 예시 브랜드 '+D.stems.length+'개'"),
+  ("b.warm_median_all_s.toFixed(1)+' s'", "b.warm_median_all_s.toFixed(1)+'초'"),
+  ("to render the whole kit (no sting)", "키트 전체를 그리는 시간 (스팅 제외)"),
+  ("'Median, Chromium already running. Cold start from the command line: '+b.cli_median_all_s.toFixed(1)+' s. '+D.safe.configs+' random configs: '+D.safe.auto_fit.mobile.configs_fully_inside_pct+'% fit the mobile safe area.'",
+   "'중앙값이고, Chromium이 이미 떠 있는 상태예요. 명령줄에서 처음 켜면 '+b.cli_median_all_s.toFixed(1)+'초 걸려요. 무작위 설정 '+D.safe.configs+'개 중 '+D.safe.auto_fit.mobile.configs_fully_inside_pct+'%가 모바일 안전 영역에 들어가요.'"),
+ ],
+ "results": [
+  ("Four fictional brands, one template", "가상의 브랜드 네 곳, 템플릿 하나"),
+  ("dashed = mobile safe area 1546x423", "점선 = 모바일 안전 영역 1546x423"),
+  ("glyph: ${D.styles[s]} · ${D.cfgs[s].split('\\n').length} config lines", "글리프: ${D.styles[s]} · 설정 ${D.cfgs[s].split('\\n').length}줄"),
+  ("of the mark<br>inside mobile area", "마크가<br>모바일 영역 안에"),
+ ],
+ "fig1": [
+  ("Time to render one kit", "키트 하나를 그리는 시간"),
+  ("'Seconds per kit, '+B.runs+' warm runs (median) per brand. The sting is 90 frames of 1920x1080 plus ffmpeg, one run.'",
+   "'키트당 걸리는 초예요. 브랜드마다 예열 후 '+B.runs+'번 돌린 중앙값이고, 스팅은 1920x1080 90프레임에 ffmpeg까지 한 번 돌린 값이에요.'"),
+  ("['kit, Chromium running',", "['키트, Chromium 켜진 상태',"),
+  ("['kit, cold CLI start',", "['키트, 명령줄 처음 켬',"),
+  ("['kit + intro sting',", "['키트 + 인트로 스팅',"),
+  ("· ${k.assets} files</span>", "· 파일 ${k.assets}개</span>"),
+  ("${r[1].toFixed(1)} s</div>", "${r[1].toFixed(1)}초</div>"),
+ ],
+ "fig2": [
+  ("Does the mark stay inside the mobile crop?", "마크가 모바일 잘림 영역 안에 들어올까요?"),
+  ("S.configs+' random valid configs (2-10 letter marks, 0-48 character taglines, 3 glyph styles, 4 fonts), banner foreground rendered white on black, pixels counted inside the 1546x423 mobile crop.'",
+   "S.configs+'개의 무작위 유효 설정(글자 2~10자 마크, 0~48자 태그라인, 글리프 3종, 글꼴 4종)이에요. 배너 앞쪽을 검은 바탕에 흰색으로 그려서, 1546x423 모바일 영역 안의 픽셀을 셌어요.'"),
+  ("card('AUTO-FIT (this template)'", "card('자동 맞춤 (이 템플릿)'"),
+  ("'of configs have 100% of the mark inside. Worst case: '+A.worst_pct+'% of pixels.'", "'마크가 100% 안에 들어오는 설정의 비율이에요. 최악의 경우 픽셀의 '+A.worst_pct+'%가 안에 있어요.'"),
+  ("card('FIXED SIZE (cap height 150 px)'", "card('고정 크기 (대문자 높이 150 px)'"),
+  ("'of configs fit; the rest spill outside. Worst case: '+F.worst_pct+'% of pixels inside.'", "'마크가 들어맞는 설정의 비율이고, 나머지는 밖으로 넘쳐요. 최악의 경우 픽셀의 '+F.worst_pct+'%만 안에 있어요.'"),
+  ("Tablet (1855x423) and desktop (2560x423) crops contain the mobile crop, so they are 100% in both cases.", "태블릿(1855x423)과 데스크톱(2560x423) 영역은 모바일 영역을 품고 있어서 두 경우 모두 100%예요."),
+ ],
+ "fig3": [
+  ("The avatar at the sizes YouTube really shows", "유튜브가 실제로 보여 주는 크기의 아바타"),
+  ("98, 48 and 32 px circles on a light and a dark page, taken from each example's profile.png.", "밝은 페이지와 어두운 페이지에서 98, 48, 32 px 원으로 본 모습이에요. 예시마다 profile.png에서 가져왔어요."),
+  ("98 · 48 · 32 px</div>", "98 · 48 · 32 px</div>"),
+ ],
+ "fig4": [
+  ("banner_guide.png · Quiet Orbit · crop of 2560x1440", "banner_guide.png · Quiet Orbit · 2560x1440의 일부"),
+ ],
+ "switch": [
+  ("Edit the config, get a new kit", "설정을 고치면 새 키트가 나와요"),
+  ("D.kits[s].inside_mobile_pct+'% inside mobile area'", "D.kits[s].inside_mobile_pct+'% 모바일 영역 안'"),
+ ],
+}

@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="설정 파일 하나로 유튜브 브랜드 키트 한 벌. 측정값 2.8초." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="설정 파일 하나로 유튜브 브랜드 키트 한 벌. 측정값 2.8초." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,16 +21,16 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="설정 파일 4개로 만든 가상 브랜드 4개" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="설정 파일 4개로 만든 가상 브랜드 4개" width="100%"></p>
 
 > [!TIP]
 > **먼저 써 보고 싶다면** `python render.py examples/paper-owl.json`을 실행해 보세요. `out/paper-owl/`에 키트가 한 벌 만들어져요. 파일을 복사해서 이름·색·마크만 바꾸고 다시 렌더하면 돼요.
 
-<p align="center"><img src="assets/switch.gif" alt="설정 텍스트를 바꾸면 배너, 프로필, 파일 목록이 바뀌어요" width="88%"></p>
+<p align="center"><img src="assets/switch.ko.gif" alt="설정 텍스트를 바꾸면 배너, 프로필, 파일 목록이 바뀌어요" width="88%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="적용 전과 후 비교" width="100%"></p>
 
 왼쪽은 같은 10글자 브랜드를 눈대중으로 글자 높이 150px로 고정한 배너로, 마지막 글자가 모바일 가시 영역 밖으로 나가요(91.1% 안쪽). 오른쪽은 템플릿 자동 맞춤으로 100%가 안에 들어가요. 둘 다 기기별 잘림 가이드를 켰어요. `python analysis/before_after.py`로 만들었어요.
 
@@ -92,11 +92,11 @@ Ryzen 9 7950X3D 데스크톱, Windows 11, Python 3.12.8, Playwright 1.64.1(내�
 - **마크가 모바일 영역 안에 머물러요.** 무작위로 만든 유효한 설정 200개(시드 고정)에서 전경 픽셀의 100%가 1546x423 상자 안에 있었어요. 자동 맞춤 대신 글자 높이를 150px로 고정하면 200개 중 8개(4%)가 밖으로 나갔고, 가장 심한 것은 픽셀 9.7%를 잃었어요.
 
 <table><tr>
-<td width="50%"><img src="assets/fig1.png" alt="그림 1 렌더 시간"><br><sub><b>그림 1</b> 키트당 시간(초). 따뜻한 실행 중앙값 2.8초, 인트로를 켜면 그쪽이 대부분이에요.</sub></td>
-<td width="50%"><img src="assets/fig2.png" alt="그림 2 안전 영역"><br><sub><b>그림 2</b> 자동 맞춤은 200개 모두, 고정 크기는 192개가 모바일 영역 안에 들어가요.</sub></td>
+<td width="50%"><img src="assets/fig1.ko.png" alt="그림 1 렌더 시간"><br><sub><b>그림 1</b> 키트당 시간(초). 따뜻한 실행 중앙값 2.8초, 인트로를 켜면 그쪽이 대부분이에요.</sub></td>
+<td width="50%"><img src="assets/fig2.ko.png" alt="그림 2 안전 영역"><br><sub><b>그림 2</b> 자동 맞춤은 200개 모두, 고정 크기는 192개가 모바일 영역 안에 들어가요.</sub></td>
 </tr><tr>
-<td><img src="assets/fig3.png" alt="그림 3 프로필 크기"><br><sub><b>그림 3</b> 밝고 어두운 배경에서 98·48·32px로 본 프로필.</sub></td>
-<td><img src="assets/fig4.png" alt="그림 4 가이드"><br><sub><b>그림 4</b> <code>banner_guide.png</code> 일부: 데스크톱·태블릿·모바일 상자.</sub></td>
+<td><img src="assets/fig3.ko.png" alt="그림 3 프로필 크기"><br><sub><b>그림 3</b> 밝고 어두운 배경에서 98·48·32px로 본 프로필.</sub></td>
+<td><img src="assets/fig4.ko.png" alt="그림 4 가이드"><br><sub><b>그림 4</b> <code>banner_guide.png</code> 일부: 데스크톱·태블릿·모바일 상자.</sub></td>
 </tr></table>
 
 ## ⚙️ 동작 방식
